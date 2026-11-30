@@ -8,10 +8,12 @@ import '../../core/theme/app_fonts.dart';
 import '../../models/badge.dart';
 import '../../models/leaderboard_entry.dart';
 import '../../models/progres.dart';
+import '../../models/sertifikat.dart';
 import '../../core/network/api_exception.dart';
 import '../../state/app_state.dart';
 import '../../widgets/bottom_nav.dart';
 import '../../widgets/streak_modal.dart';
+import '../sertifikat/sertifikat_list_screen.dart';
 import 'edit_profile_screen.dart';
 
 class ProfileScreen extends StatefulWidget {
@@ -25,6 +27,7 @@ class ProfileScreenState extends State<ProfileScreen> {
   String _tab = 'badge';
   ProgresData? _progres;
   BadgeCatalog _badges = const BadgeCatalog();
+  List<SertifikatSiswa> _sertifikats = const [];
   int _myRank = 0;
   bool _loading = true;
 
@@ -54,12 +57,19 @@ class ProfileScreenState extends State<ProfileScreen> {
       } on ApiException {
         badges = const BadgeCatalog();
       }
+      List<SertifikatSiswa> sertifikats = const [];
+      try {
+        sertifikats = await state.sertifikat.daftar();
+      } on ApiException {
+        sertifikats = const [];
+      }
       final myId = state.siswa?.id;
       final myIndex = board.indexWhere((e) => e.siswaId == myId);
       if (!mounted) return;
       setState(() {
         _progres = progres;
         _badges = badges;
+        _sertifikats = sertifikats;
         _myRank = myIndex >= 0 ? board[myIndex].peringkat : 0;
         _loading = false;
       });
@@ -111,6 +121,10 @@ class ProfileScreenState extends State<ProfileScreen> {
                         padding: const EdgeInsets.fromLTRB(14, 16, 14, 32),
                         children: [
                           _profileCard(siswa),
+                          const SizedBox(height: 14),
+                          _sertifikatSayaCard(),
+                          const SizedBox(height: 14),
+                          _logoutButton(),
                         ],
                       ),
               ),
@@ -170,6 +184,83 @@ class ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
+  Widget _sertifikatSayaCard() {
+    final count = _sertifikats.length;
+    return GestureDetector(
+      onTap: () async {
+        await Navigator.of(context).push(
+          MaterialPageRoute(
+            builder: (_) => SertifikatListScreen(initialItems: _sertifikats),
+          ),
+        );
+        if (mounted) _load();
+      },
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(color: AppColors.gray100),
+          boxShadow: const [
+            BoxShadow(
+              color: Color(0x0D000000),
+              offset: Offset(0, 1),
+              blurRadius: 3,
+            ),
+          ],
+        ),
+        child: Row(
+          children: [
+            Container(
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                color: AppColors.primaryFixed,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: const Icon(
+                Symbols.workspace_premium,
+                size: 22,
+                color: AppColors.primary,
+              ),
+            ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Sertifikat Saya',
+                    style: AppFonts.epilogue(
+                      size: 14,
+                      weight: FontWeight.w700,
+                      color: AppColors.onSurface,
+                    ),
+                  ),
+                  const SizedBox(height: 3),
+                  Text(
+                    count > 0
+                        ? '$count sertifikat topik telah diraih'
+                        : 'Lihat & unduh sertifikat penyelesaian topik (PDF)',
+                    style: AppFonts.manrope(
+                      size: 12,
+                      color: AppColors.onSurfaceVariant,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const Icon(
+              Symbols.arrow_forward_ios,
+              size: 16,
+              color: AppColors.onSurfaceVariant,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   Widget _profileCard(dynamic siswa) {
     return Container(
       decoration: BoxDecoration(
@@ -192,6 +283,63 @@ class ProfileScreenState extends State<ProfileScreen> {
             child: _tab == 'badge' ? _badgePanel(siswa) : _akademikPanel(siswa),
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _logoutButton() {
+    return _profileActionButton(
+      onTap: _confirmLogout,
+      icon: Symbols.logout,
+      label: 'Keluar Akun',
+      backgroundColor: const Color(0xFFDC2626),
+      foregroundColor: Colors.white,
+      shadow: const BoxShadow(
+        color: Color(0x33DC2626),
+        offset: Offset(0, 4),
+        blurRadius: 8,
+      ),
+    );
+  }
+
+  Widget _profileActionButton({
+    required VoidCallback onTap,
+    required IconData icon,
+    required String label,
+    required Color backgroundColor,
+    required Color foregroundColor,
+    required BoxShadow shadow,
+  }) {
+    return Container(
+      decoration: BoxDecoration(
+        color: backgroundColor,
+        borderRadius: BorderRadius.circular(999),
+        boxShadow: [shadow],
+      ),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(999),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 11),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(icon, size: 18, color: foregroundColor),
+                const SizedBox(width: 8),
+                Text(
+                  label,
+                  style: AppFonts.manrope(
+                    size: 13,
+                    weight: FontWeight.w800,
+                    color: foregroundColor,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }
@@ -290,76 +438,22 @@ class ProfileScreenState extends State<ProfileScreen> {
             ],
           ),
           const SizedBox(height: 14),
-          GestureDetector(
+          _profileActionButton(
             onTap: () async {
               await Navigator.of(context).push(
                 MaterialPageRoute(builder: (_) => const EditProfileScreen()),
               );
-              _load();
+              if (mounted) _load();
             },
-            child: Container(
-              width: double.infinity,
-              padding: const EdgeInsets.symmetric(vertical: 11),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(999),
-                boxShadow: const [
-                  BoxShadow(color: Color(0x1A000000), offset: Offset(0, 4), blurRadius: 6, spreadRadius: -1),
-                ],
-              ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(
-                    siswa.dataDiriLengkap ? Symbols.edit_square : Symbols.assignment_ind,
-                    size: 18,
-                    color: AppColors.primary700,
-                  ),
-                  const SizedBox(width: 8),
-                  Text(
-                    siswa.dataDiriLengkap ? 'Edit Data Diri' : 'Lengkapi Data Diri',
-                    style: AppFonts.manrope(
-                      size: 13,
-                      weight: FontWeight.w800,
-                      color: AppColors.primary700,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          const SizedBox(height: 8),
-          GestureDetector(
-            onTap: () => _confirmLogout(),
-            child: Container(
-              width: double.infinity,
-              padding: const EdgeInsets.symmetric(vertical: 11),
-              decoration: BoxDecoration(
-                color: const Color(0xFFDC2626),
-                borderRadius: BorderRadius.circular(999),
-                boxShadow: const [
-                  BoxShadow(color: Color(0x33DC2626), offset: Offset(0, 4), blurRadius: 8),
-                ],
-              ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  const Icon(
-                    Symbols.logout,
-                    size: 18,
-                    color: Colors.white,
-                  ),
-                  const SizedBox(width: 8),
-                  Text(
-                    'Keluar Akun',
-                    style: AppFonts.manrope(
-                      size: 13,
-                      weight: FontWeight.w800,
-                      color: Colors.white,
-                    ),
-                  ),
-                ],
-              ),
+            icon: siswa.dataDiriLengkap ? Symbols.edit_square : Symbols.assignment_ind,
+            label: siswa.dataDiriLengkap ? 'Edit Data Diri' : 'Lengkapi Data Diri',
+            backgroundColor: Colors.white,
+            foregroundColor: AppColors.primary700,
+            shadow: const BoxShadow(
+              color: Color(0x1A000000),
+              offset: Offset(0, 4),
+              blurRadius: 6,
+              spreadRadius: -1,
             ),
           ),
         ],
