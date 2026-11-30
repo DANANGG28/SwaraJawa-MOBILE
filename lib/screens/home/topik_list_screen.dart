@@ -21,7 +21,7 @@ class TopikListContent extends StatelessWidget {
     this.onRefresh,
     this.padding = const EdgeInsets.fromLTRB(16, 16, 16, 32),
     this.headerTitle = 'Pilih Topik',
-    this.headerSubtitle = 'Pilih bagian pasinaon sing arep disinaoni.',
+    this.headerSubtitle = 'Pilih bagian pembelajaran yang ingin dipelajari.',
   });
 
   final List<Topik> topiks;
@@ -124,7 +124,7 @@ class TopikListContent extends StatelessWidget {
                   Text('Kembali', style: AppFonts.nunito(size: 17, weight: FontWeight.w900)),
                   const SizedBox(height: 2),
                   Text(
-                    'Bali menyang topik sadurunge (ora ngganti topik).',
+                    'Kembali ke topik sebelumnya (tidak mengganti topik).',
                     style: AppFonts.nunito(size: 12, weight: FontWeight.w700, color: AppColors.gray500),
                   ),
                 ],
@@ -430,7 +430,7 @@ class TopikListContent extends StatelessWidget {
       ),
       child: Center(
         child: Text(
-          'Belum ana topik. Hubungi guru utawa admin.',
+          'Belum ada topik. Hubungi guru atau admin.',
           textAlign: TextAlign.center,
           style: AppFonts.nunito(size: 14, weight: FontWeight.w800, color: AppColors.gray500),
         ),

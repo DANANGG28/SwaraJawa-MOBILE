@@ -798,7 +798,7 @@ class _HomeScreenState extends State<HomeScreen> {
         boxShadow: AppShadows.card,
       ),
       child: Text(
-        'Belum ada unit materi ing topik iki.',
+        'Belum ada unit materi di topik ini.',
         style: AppFonts.nunito(size: 14, weight: FontWeight.w800, color: AppColors.gray500),
       ),
     );

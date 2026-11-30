@@ -6,7 +6,7 @@ import 'package:flutter/foundation.dart';
 ///   flutter build apk --dart-define=SJ_BASE_URL=http://192.168.1.10:8000/api
 class AppConfig {
   static const String appName = 'SINAU APP';
-  static const String appTagline = 'Platform Pasinaon';
+  static const String appTagline = 'Platform Pembelajaran';
 
   /// Backend produksi. Dipakai otomatis oleh build `--release`.
   static const String prodBaseUrl = 'https://sinau-app.my.id/api';

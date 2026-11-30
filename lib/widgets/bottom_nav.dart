@@ -20,7 +20,7 @@ class SjBottomNav extends StatelessWidget {
     this.items = const [
       BottomNavItem(icon: Symbols.home, label: 'Beranda'),
       BottomNavItem(icon: Symbols.award_star, label: 'Papan Peringkat'),
-      BottomNavItem(icon: Symbols.mic, label: 'Latihan Ngomong'),
+      BottomNavItem(icon: Symbols.mic, label: 'Latihan Bicara'),
       BottomNavItem(icon: Symbols.smart_toy, label: 'Tanya Bahasa AI'),
       BottomNavItem(icon: Symbols.settings, label: 'Pengaturan Profil'),
     ],
@@ -176,7 +176,7 @@ class SjMobileHeader extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  'PLATFORM PASINAON',
+                  'PLATFORM PEMBELAJARAN',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppFonts.nunito(

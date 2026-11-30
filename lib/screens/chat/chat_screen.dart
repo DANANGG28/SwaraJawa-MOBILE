@@ -65,7 +65,7 @@ class _ChatScreenState extends State<ChatScreen> {
       ..add(ChatMessageItem(
         role: 'assistant',
         pesan:
-            'Sugeng rawuh, $nama ! Kula Semar AI, rencang panjenengan anggenipun sinau Basa Jawi. Sumangga tanglet bab unggah-ungguh basa (Ngoko, Krama, Krama Alus), aksara Jawa, tembung saroja, peribahasa, tuwin kabudayan Jawa.',
+            'Selamat datang, $nama! Saya Semar AI, teman belajar Bahasa Jawa Anda. Silakan tanyakan soal unggah-ungguh basa (Ngoko, Krama, Krama Alus), aksara Jawa, tembung saroja, peribahasa, dan budaya Jawa.',
       ));
     _activeSessionId = null;
   }
@@ -628,7 +628,7 @@ class _ChatScreenState extends State<ChatScreen> {
                     decoration: InputDecoration(
                       isDense: true,
                       border: InputBorder.none,
-                      hintText: 'Ketik pitakon basa Jawa ing kene...',
+                      hintText: 'Ketik pertanyaan bahasa Jawa di sini...',
                       hintStyle: AppFonts.manrope(size: 12, color: AppColors.gray500),
                     ),
                   ),
@@ -712,7 +712,7 @@ class _ChatScreenState extends State<ChatScreen> {
                       const Icon(Symbols.add, size: 18, color: Colors.white),
                       const SizedBox(width: 8),
                       Text(
-                        'Obrolan Anyar',
+                        'Obrolan Baru',
                         style: AppFonts.manrope(
                           size: 13,
                           weight: FontWeight.w800,

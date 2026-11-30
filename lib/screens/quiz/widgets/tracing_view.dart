@@ -1101,7 +1101,7 @@ class _TracingViewState extends State<TracingView>
                                   ),
                                   const SizedBox(height: 12),
                                   Text(
-                                    'Nyiyapake aksara...',
+                                    'Menyiapkan aksara...',
                                     style: AppFonts.manrope(
                                       size: 12,
                                       weight: FontWeight.w600,

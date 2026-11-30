@@ -87,7 +87,7 @@ class _SusunViewState extends State<SusunView> {
               Icon(widget.puzzle ? Symbols.checkroom : Symbols.segment, size: 18, color: AppColors.primary700),
               const SizedBox(width: 6),
               Text(
-                (widget.puzzle ? 'Puzzle Pakaian Adat' : 'Susun Ukara').toUpperCase(),
+                (widget.puzzle ? 'Puzzle Pakaian Adat' : 'Susun Kalimat').toUpperCase(),
                 style: AppFonts.manrope(
                   size: 13,
                   weight: FontWeight.w800,
@@ -116,7 +116,7 @@ class _SusunViewState extends State<SusunView> {
                 child: Align(
                   alignment: Alignment.centerLeft,
                   child: Text(
-                    'Pencet tembung ing ngisor iki kanggo nyusun ukara...',
+                    'Tekan kata di bawah ini untuk menyusun kalimat...',
                     style: AppFonts.manrope(size: 15, color: AppColors.gray400),
                   ),
                 ),

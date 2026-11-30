@@ -328,7 +328,7 @@ class _KuisSuaraViewState extends State<KuisSuaraView> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Text(
-                'Nyemak swara panjenengan...',
+                'Mendengarkan suara Anda...',
                 style: AppFonts.manrope(size: 13, color: AppColors.onSurfaceVariant),
               ),
               const SizedBox(width: 10),
@@ -384,7 +384,7 @@ class _KuisSuaraViewState extends State<KuisSuaraView> {
           ),
           const SizedBox(height: 6),
           Text(
-            res.transkripsi.isEmpty ? 'Durung ana rekaman.' : '“${res.transkripsi}”',
+            res.transkripsi.isEmpty ? 'Belum ada rekaman.' : '“${res.transkripsi}”',
             style: AppFonts.manrope(size: 15, weight: FontWeight.w700),
           ),
           const SizedBox(height: 6),

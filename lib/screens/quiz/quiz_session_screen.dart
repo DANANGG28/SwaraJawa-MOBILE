@@ -310,7 +310,7 @@ class _QuizSessionScreenState extends State<QuizSessionScreen> {
               FilledButton(
                 onPressed: () => Navigator.of(context).pop(),
                 style: FilledButton.styleFrom(backgroundColor: AppColors.primary600),
-                child: const Text('Bali menyang Beranda'),
+                child: const Text('Kembali ke Beranda'),
               ),
             ],
           ),
@@ -323,9 +323,9 @@ class _QuizSessionScreenState extends State<QuizSessionScreen> {
           padding: EdgeInsets.all(24),
           child: KuisEmptyCard(
             icon: Symbols.quiz,
-            title: 'Belum ana soal',
+            title: 'Belum ada soal',
             message:
-                'Rampungna level sadurunge utawa hubungi guru kanggo nambah soal.',
+                'Selesaikan level sebelumnya atau hubungi guru untuk menambah soal.',
           ),
         ),
       );

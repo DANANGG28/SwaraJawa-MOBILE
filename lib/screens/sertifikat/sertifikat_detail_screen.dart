@@ -537,7 +537,7 @@ class _SertifikatDetailScreenState extends State<SertifikatDetailScreen> {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      'PLATFORM PASINAON BASA JAWA',
+                      'PLATFORM PEMBELAJARAN BAHASA JAWA',
                       style: AppFonts.nunito(
                         size: 10.5,
                         weight: FontWeight.w700,
@@ -773,7 +773,7 @@ class _SertifikatDetailScreenState extends State<SertifikatDetailScreen> {
                     ),
                   ),
                   Text(
-                    'Platform Pasinaon Basa Jawa',
+                    'Platform Pembelajaran Bahasa Jawa',
                     textAlign: TextAlign.right,
                     style: AppFonts.nunito(
                       size: 10.5,

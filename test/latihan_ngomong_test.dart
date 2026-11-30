@@ -24,7 +24,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 300));
     // 1. Verifikasi header bar panggung
     expect(find.text('Si Swara'), findsOneWidget);
-    expect(find.text('Aktif · Tutor Wicara Basa Jawa'), findsOneWidget);
+    expect(find.text('Aktif · Tutor Bicara Bahasa Jawa'), findsOneWidget);
     expect(find.text('1.0x'), findsOneWidget);
     expect(find.text('Kosakata'), findsOneWidget);
 
@@ -32,10 +32,10 @@ void main() {
     expect(find.byType(PreppyPillAvatar), findsOneWidget);
 
     // 3. Verifikasi badge petunjuk mic interaktif
-    expect(find.text('Pencet & tahan Si Swara kanggo wicara'), findsOneWidget);
+    expect(find.text('Tekan & tahan Si Swara untuk berbicara'), findsOneWidget);
 
     // 4. Verifikasi wadah subtitle AI awal & tantangan peniruan
-    expect(find.textContaining('Sugeng rawuh! Kula Si Swara'), findsOneWidget);
+    expect(find.textContaining('Selamat datang! Saya Si Swara'), findsOneWidget);
     expect(find.text('Sugeng enjang, Mas Swara'), findsOneWidget);
 
     // 5. Verifikasi toggle kecepatan suara
@@ -44,7 +44,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 300));
 
     // 6. Verifikasi toggle form input teks
-    final ketikButton = find.text('Ketik Pitakon');
+    final ketikButton = find.text('Ketik Pertanyaan');
     await tester.scrollUntilVisible(ketikButton, 100);
     await tester.tap(ketikButton);
     await tester.pump();

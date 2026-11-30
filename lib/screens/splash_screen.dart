@@ -59,7 +59,7 @@ class SplashScreen extends StatelessWidget {
               ),
               const SizedBox(height: 6),
               Text(
-                'PLATFORM PASINAON',
+                'PLATFORM PEMBELAJARAN',
                 style: AppFonts.nunito(
                   size: 12,
                   weight: FontWeight.w800,

@@ -109,7 +109,7 @@ class _LatihanNgomongScreenState extends State<LatihanNgomongScreen> {
 
   void _loadInitialGreeting() {
     const greetingText =
-        'Sugeng rawuh! Kula Si Swara, kanca sinau panjenengan. Mangga wicara Basa Jawa utawa takon apa wae!';
+        'Selamat datang! Saya Si Swara, teman belajar Anda. Silakan berbicara Bahasa Jawa atau tanya apa saja!';
     const repeatTarget = 'Sugeng enjang, Mas Swara';
     final initialVocab = [
       const VoiceTutorVocabulary(
@@ -210,7 +210,7 @@ class _LatihanNgomongScreenState extends State<LatihanNgomongScreen> {
       _mascotMood = PillMood.happy;
     });
     if (showHint) {
-      _snack('Pencet lan tahan Si Swara nalika wicara.');
+      _snack('Tekan dan tahan Si Swara saat berbicara.');
     }
   }
 
@@ -219,7 +219,7 @@ class _LatihanNgomongScreenState extends State<LatihanNgomongScreen> {
 
     try {
       if (!await _recorder.hasPermission()) {
-        _snack('Izin mikrofon dibutuhake kanggo wicara.');
+        _snack('Izin mikrofon diperlukan untuk berbicara.');
         _isHolding = false;
         return;
       }
@@ -420,7 +420,7 @@ class _LatihanNgomongScreenState extends State<LatihanNgomongScreen> {
           _processing = false;
           _mascotMood = PillMood.happy;
         });
-        _snack('Gagal ngirim pitakon.');
+        _snack('Gagal mengirim pertanyaan.');
       }
     }
   }
@@ -538,12 +538,12 @@ class _LatihanNgomongScreenState extends State<LatihanNgomongScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Kosakata Pasinaon',
+                        'Kosakata Pembelajaran',
                         style: AppFonts.epilogue(
                             size: 18, weight: FontWeight.w800),
                       ),
                       Text(
-                        '${_accumulatedVocab.length} tembung anyar kacathet',
+                        '${_accumulatedVocab.length} kata baru tercatat',
                         style: AppFonts.manrope(
                             size: 13, color: AppColors.gray500),
                       ),
@@ -564,7 +564,7 @@ class _LatihanNgomongScreenState extends State<LatihanNgomongScreen> {
                 padding: const EdgeInsets.symmetric(vertical: 40),
                 child: Center(
                   child: Text(
-                    'Durung ana tembung sing kacathet ing sesi iki.',
+                    'Belum ada kata yang tercatat di sesi ini.',
                     style:
                         AppFonts.manrope(size: 14, color: AppColors.gray400),
                   ),
@@ -682,10 +682,10 @@ class _LatihanNgomongScreenState extends State<LatihanNgomongScreen> {
   }
 
   String get _statusSubtitleText {
-    if (_recording) return 'Kula mirengaken...';
-    if (_processing) return 'Mikir rumiyin...';
-    if (_aiSpeaking) return 'Si Swara lagi matur...';
-    return 'Aktif · Tutor Wicara Basa Jawa';
+    if (_recording) return 'Saya sedang mendengarkan...';
+    if (_processing) return 'Sedang berpikir...';
+    if (_aiSpeaking) return 'Si Swara sedang bicara...';
+    return 'Aktif · Tutor Bicara Bahasa Jawa';
   }
 
   @override
@@ -977,12 +977,12 @@ class _LatihanNgomongScreenState extends State<LatihanNgomongScreen> {
               Flexible(
                 child: Text(
                   _recording
-                      ? 'Mirengaken... (Lepas kanggo ngirim)'
+                      ? 'Mendengarkan... (Lepas untuk mengirim)'
                       : (_processing
-                          ? 'Si Swara lagi mikir wangsulan...'
+                          ? 'Si Swara sedang memikirkan jawaban...'
                           : (_aiSpeaking
-                              ? 'Si Swara lagi matur...'
-                              : 'Pencet & tahan Si Swara kanggo wicara')),
+                              ? 'Si Swara sedang bicara...'
+                              : 'Tekan & tahan Si Swara untuk berbicara')),
                   style: AppFonts.epilogue(
                     size: 12.5,
                     weight: FontWeight.w700,
@@ -1106,7 +1106,7 @@ class _LatihanNgomongScreenState extends State<LatihanNgomongScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Coba tirukna ukara Jawa iki:',
+                  'Coba tirukan kalimat Jawa ini:',
                   style: AppFonts.manrope(
                     size: 11,
                     weight: FontWeight.w600,
@@ -1198,7 +1198,7 @@ class _LatihanNgomongScreenState extends State<LatihanNgomongScreen> {
               ),
               const SizedBox(width: 4),
               Text(
-                _showTextInput ? 'Gunakan Suara' : 'Ketik Pitakon',
+                _showTextInput ? 'Gunakan Suara' : 'Ketik Pertanyaan',
                 style: AppFonts.manrope(
                   size: 12,
                   weight: FontWeight.w800,
@@ -1233,7 +1233,7 @@ class _LatihanNgomongScreenState extends State<LatihanNgomongScreen> {
               style: AppFonts.manrope(size: 13, color: AppColors.onSurface),
               decoration: InputDecoration(
                 border: InputBorder.none,
-                hintText: 'Ketik pitakon utawa ukara Jawa...',
+                hintText: 'Ketik pertanyaan atau kalimat Jawa...',
                 hintStyle:
                     AppFonts.manrope(size: 12.5, color: AppColors.gray400),
                 isDense: true,

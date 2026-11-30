@@ -141,7 +141,7 @@ class _FeedbackDialog extends StatelessWidget {
                   ),
                   const SizedBox(width: 6),
                   Text(
-                    benar ? 'LERES SANGET!' : 'DURUNG PAS!',
+                    benar ? 'TEPAT SEKALI!' : 'BELUM TEPAT!',
                     style: AppFonts.epilogue(
                       size: 11,
                       weight: FontWeight.w900,
@@ -226,7 +226,7 @@ class _FeedbackDialog extends StatelessWidget {
               child: Padding(
                 padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
                 child: Text(
-                  'Bali Menyang Beranda',
+                  'Kembali ke Beranda',
                   style: AppFonts.epilogue(
                     size: 12,
                     weight: FontWeight.w800,
@@ -380,8 +380,8 @@ class _FeedbackDialog extends StatelessWidget {
           const SizedBox(height: 3),
           Text(
             data.levelBerikutnya != null
-                ? 'Level sabanjure saiki wis kabukak.'
-                : 'Kabeh materi ing level iki wis rampung 100%!',
+                ? 'Level berikutnya sekarang sudah terbuka.'
+                : 'Semua materi di level ini sudah selesai 100%!',
             textAlign: TextAlign.center,
             style: AppFonts.manrope(
               size: 11,

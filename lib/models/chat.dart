@@ -14,7 +14,7 @@ class ChatSessionInfo {
   factory ChatSessionInfo.fromJson(Map<String, dynamic> json) {
     return ChatSessionInfo(
       id: asInt(json['id']),
-      judul: (json['judul'] ?? 'Obrolan anyar').toString(),
+      judul: (json['judul'] ?? 'Obrolan baru').toString(),
       updatedAt: json['updated_at']?.toString(),
     );
   }
