@@ -125,7 +125,12 @@ class _HomeScreenState extends State<HomeScreen> {
         builder: (_) => TopikPickerScreen(topiks: _topiks, activeId: _topik?.id),
       ),
     );
-    if (picked != null && mounted) await _pilihTopik(picked);
+    if (!mounted) return;
+    if (picked != null) {
+      await _pilihTopik(picked);
+    } else {
+      await _load();
+    }
   }
 
   @override
@@ -216,6 +221,7 @@ class _HomeScreenState extends State<HomeScreen> {
         topiks: _topiks,
         activeId: null,
         onSelect: _pilihTopik,
+        onRefresh: _load,
       );
     }
 
@@ -223,12 +229,15 @@ class _HomeScreenState extends State<HomeScreen> {
     final detail = _detail;
     final units = detail?.units ?? const <LevelMateri>[];
     final topik = detail?.topik ?? _topik!;
+    final cert = detail?.sertifikat ?? _topik!.sertifikat;
+    final perluProfil =
+        (siswa?.profilBelumLengkap == true) || cert.profileIncomplete;
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 40),
       children: [
         if (_showWelcome) _welcomeAlert(siswa?.namaLengkap ?? 'Siswa', siswa?.currentStreak ?? 0),
-        if (siswa?.profilBelumLengkap == true) ...[
+        if (perluProfil) ...[
           const SizedBox(height: 16),
           _profilBanner(),
         ],
@@ -236,7 +245,7 @@ class _HomeScreenState extends State<HomeScreen> {
         if (units.isEmpty)
           _emptyCard()
         else
-          ..._buildUnits(topik, units, siswa?.profilBelumLengkap == true),
+          ..._buildUnits(topik, units, perluProfil),
       ],
     );
   }

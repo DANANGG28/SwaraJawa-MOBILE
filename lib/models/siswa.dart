@@ -80,7 +80,15 @@ class Siswa {
   }
 
   bool get profilBelumLengkap =>
-      (kelas == null || kelas!.trim().isEmpty) || (nis == null || nis!.trim().isEmpty);
+      (kelas == null || kelas!.trim().isEmpty) ||
+      (nis == null || nis!.trim().isEmpty) ||
+      _nisPlaceholderGoogle;
+
+  bool get _nisPlaceholderGoogle {
+    final n = (nis ?? '').trim();
+    if (!n.startsWith('G') || n.length <= 1) return false;
+    return !RegExp(r'^\d+$').hasMatch(n.substring(1));
+  }
 
   bool get dataDiriLengkap =>
       foto != null &&

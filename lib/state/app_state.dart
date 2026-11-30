@@ -13,6 +13,7 @@ import '../services/kuis_service.dart';
 import '../services/leaderboard_service.dart';
 import '../services/materi_service.dart';
 import '../services/progres_service.dart';
+import '../services/sertifikat_service.dart';
 import '../services/speech_service.dart';
 import '../services/widget_service.dart';
 
@@ -31,6 +32,7 @@ class AppState extends ChangeNotifier {
     chat = ChatService(client);
     speech = SpeechService(client);
     badge = BadgeService(client);
+    sertifikat = SertifikatService(client);
   }
 
   late final ApiClient client;
@@ -43,6 +45,7 @@ class AppState extends ChangeNotifier {
   late final ChatService chat;
   late final SpeechService speech;
   late final BadgeService badge;
+  late final SertifikatService sertifikat;
 
   AuthStatus status = AuthStatus.loading;
   Siswa? siswa;
