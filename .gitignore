@@ -45,3 +45,6 @@ app.*.map.json
 # Packages and archives
 *.ipa
 *.apk
+
+# Dokumentasi internal
+DOKUMENTASI-SISTEM.md
