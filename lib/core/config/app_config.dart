@@ -16,10 +16,15 @@ class AppConfig {
   /// Google OAuth "Web application" client ID, dipakai sebagai `serverClientId`
   /// agar Android mengembalikan `idToken` yang bisa diverifikasi backend.
   ///
-  /// Isi saat build:
+  /// Nilai bawaan = OAuth client web milik proyek Google Cloud `915311225235`
+  /// (proyek yang sama dengan client Android/iOS), jadi login Google langsung
+  /// aktif tanpa `--dart-define`. Override bila memakai client ID lain:
   ///   flutter build apk --dart-define=SJ_GOOGLE_SERVER_CLIENT_ID=xxxx.apps.googleusercontent.com
-  static const String googleServerClientId =
-      String.fromEnvironment('SJ_GOOGLE_SERVER_CLIENT_ID');
+  static const String googleServerClientId = String.fromEnvironment(
+    'SJ_GOOGLE_SERVER_CLIENT_ID',
+    defaultValue:
+        '915311225235-kekuops6gtuuu206nq145kfdv0p8e0a3.apps.googleusercontent.com',
+  );
 
   /// Google OAuth iOS client ID.
   ///

@@ -22,8 +22,9 @@ Base URL diatur di `lib/core/config/app_config.dart`:
 Build rilis selalu menembak produksi; `SJ_BASE_URL` hanya dipakai untuk
 menimpa backend saat menguji rilis lokal.
 
-Login Google butuh `--dart-define=SJ_GOOGLE_SERVER_CLIENT_ID=<client-id web>`.
-Tanpa nilai itu tombol Google Sign-In dinonaktifkan.
+Login Google aktif dengan nilai bawaan di `lib/core/config/app_config.dart`
+(client ID web `915311225235-kekuops6gtuuu206nq145kfdv0p8e0a3`). Timpa dengan
+client ID lain lewat `--dart-define=SJ_GOOGLE_SERVER_CLIENT_ID=<client-id web>`.
 
 ## Menjalankan
 
@@ -32,8 +33,7 @@ flutter pub get
 flutter run                       # debug, backend dev
 flutter test
 flutter analyze
-flutter build apk --release \
-  --dart-define=SJ_GOOGLE_SERVER_CLIENT_ID=xxxx.apps.googleusercontent.com
+flutter build apk --release       # client ID Google sudah bawaan
 ```
 
 Skrip Windows yang sudah ada: `run_debug.bat`, `run_prod.bat`, `build_prod.bat`.
