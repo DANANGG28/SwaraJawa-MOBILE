@@ -167,8 +167,7 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             ),
             Expanded(
-              child: RefreshIndicator(
-                color: AppColors.primary600,
+              child: RefreshIndicator.noSpinner(
                 onRefresh: _load,
                 child: _buildBody(state),
               ),

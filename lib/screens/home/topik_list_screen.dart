@@ -58,22 +58,6 @@ class TopikListContent extends StatelessWidget {
   Widget _header() {
     return Row(
       children: [
-        if (onBack != null) ...[
-          GestureDetector(
-            onTap: onBack,
-            child: Container(
-              width: 40,
-              height: 40,
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: AppColors.gray200, width: 2),
-              ),
-              child: const Icon(Symbols.arrow_back, size: 20, color: AppColors.gray500),
-            ),
-          ),
-          const SizedBox(width: 12),
-        ],
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -124,7 +108,7 @@ class TopikListContent extends StatelessWidget {
                   Text('Kembali', style: AppFonts.nunito(size: 17, weight: FontWeight.w900)),
                   const SizedBox(height: 2),
                   Text(
-                    'Kembali ke topik sebelumnya (tidak mengganti topik).',
+                    'Kembali ke topik sebelumnya.',
                     style: AppFonts.nunito(size: 12, weight: FontWeight.w700, color: AppColors.gray500),
                   ),
                 ],
