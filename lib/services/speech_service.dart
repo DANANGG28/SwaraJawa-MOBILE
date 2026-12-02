@@ -94,18 +94,13 @@ class SpeechService {
     required String audioPath,
     List<Map<String, String>>? history,
     String? contextMode,
-    String? mockTranscript,
-    bool demo = false,
   }) async {
     final form = FormData.fromMap({
-      'audio': demo
-          ? 'demo'
-          : MultipartFile.fromBytes(
-              await audio_bytes.readAudioBytes(audioPath),
-              filename: _recordFilename,
-              contentType: _recordContentType,
-            ),
-      if (mockTranscript != null) 'mock_transcript': mockTranscript,
+      'audio': MultipartFile.fromBytes(
+        await audio_bytes.readAudioBytes(audioPath),
+        filename: _recordFilename,
+        contentType: _recordContentType,
+      ),
       if (history != null) 'history': history,
       if (contextMode != null) 'context_mode': contextMode,
     });
