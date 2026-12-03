@@ -32,7 +32,11 @@ class GoogleAuthService {
               AppConfig.googleIosClientId.isNotEmpty)
           ? AppConfig.googleIosClientId
           : null,
-    );
+    ).catchError((Object error) {
+      // Jangan cache kegagalan: percobaan berikutnya harus menginisialisasi ulang.
+      _initialization = null;
+      throw error;
+    });
   }
 
   /// Menjalankan proses sign-in interaktif.
@@ -65,6 +69,9 @@ class GoogleAuthService {
       account = await GoogleSignIn.instance.authenticate();
     } on GoogleSignInException catch (e) {
       if (e.code == GoogleSignInExceptionCode.canceled) return null;
+      debugPrint(
+        '[google_sign_in] code=${e.code} description=${e.description}',
+      );
       throw GoogleAuthException(_messageFor(e));
     } catch (_) {
       throw GoogleAuthException('Gagal masuk dengan Google. Silakan coba lagi.');
@@ -100,8 +107,18 @@ class GoogleAuthService {
       case GoogleSignInExceptionCode.interrupted:
         return 'Proses login Google terputus. Silakan coba lagi.';
       case GoogleSignInExceptionCode.userMismatch:
-      case GoogleSignInExceptionCode.unknownError:
       case GoogleSignInExceptionCode.canceled:
+        return 'Gagal masuk dengan Google. Silakan coba lagi.';
+      case GoogleSignInExceptionCode.unknownError:
+        // Credential Manager melaporkan konfigurasi OAuth yang salah (mis. SHA-1
+        // build ini tidak terdaftar) sebagai kegagalan tanpa credential, dan
+        // plugin meneruskannya sebagai unknownError.
+        final detail = e.description?.toLowerCase() ?? '';
+        if (detail.contains('no credential')) {
+          return 'Akun Google tidak bisa dipakai di build ini. '
+              'Sertifikat aplikasi belum terdaftar pada OAuth client Android. '
+              'Hubungi administrator.';
+        }
         return 'Gagal masuk dengan Google. Silakan coba lagi.';
     }
   }
