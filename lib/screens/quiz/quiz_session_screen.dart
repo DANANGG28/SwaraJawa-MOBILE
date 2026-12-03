@@ -57,7 +57,7 @@ class _QuizSessionScreenState extends State<QuizSessionScreen> {
     super.dispose();
   }
 
-  Future<void> _load({int? bagianId, bool widenFallback = true}) async {
+  Future<void> _load({String? bagianId, bool widenFallback = true}) async {
     setState(() {
       _loading = true;
       _error = null;
@@ -99,7 +99,7 @@ class _QuizSessionScreenState extends State<QuizSessionScreen> {
   }
 
   /// Posisi soal pertama yang belum selesai; fallback ke soal pertama.
-  int _indexOfSoal(List<Soal> list, int? soalId) {
+  int _indexOfSoal(List<Soal> list, String? soalId) {
     if (soalId == null) return 0;
     final i = list.indexWhere((s) => s.id == soalId);
     return i >= 0 ? i : 0;

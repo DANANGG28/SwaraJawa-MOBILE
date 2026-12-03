@@ -155,7 +155,7 @@ class LeaderboardScreenState extends State<LeaderboardScreen> {
     );
   }
 
-  Widget _body(String? kelas, int? myId) {
+  Widget _body(String? kelas, String? myId) {
     if (_loading) {
       return const Center(child: CircularProgressIndicator(color: AppColors.primary600));
     }
@@ -378,7 +378,7 @@ class LeaderboardScreenState extends State<LeaderboardScreen> {
     LeaderboardEntry? top2,
     LeaderboardEntry? top3,
     String? kelas,
-    int? myId,
+    String? myId,
   ) {
     return Container(
       padding: const EdgeInsets.all(14),
@@ -427,7 +427,7 @@ class LeaderboardScreenState extends State<LeaderboardScreen> {
     );
   }
 
-  Widget _podiumColumn(LeaderboardEntry? entry, int rank, int? myId) {
+  Widget _podiumColumn(LeaderboardEntry? entry, int rank, String? myId) {
     final colors = {
       2: AppColors.orange300,
       1: const Color(0xFF5443C9),
@@ -544,7 +544,7 @@ class LeaderboardScreenState extends State<LeaderboardScreen> {
     );
   }
 
-  Widget _listCard(List<LeaderboardEntry> others, String? kelas, int? myId) {
+  Widget _listCard(List<LeaderboardEntry> others, String? kelas, String? myId) {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
@@ -609,7 +609,7 @@ class LeaderboardScreenState extends State<LeaderboardScreen> {
         ),
       );
 
-  Widget _row(LeaderboardEntry item, int? myId) {
+  Widget _row(LeaderboardEntry item, String? myId) {
     final isMe = item.siswaId == myId;
     return Container(
       color: isMe ? AppColors.primary500.withValues(alpha: 0.1) : null,
@@ -673,7 +673,7 @@ class LeaderboardScreenState extends State<LeaderboardScreen> {
     );
   }
 
-  Widget _myPositionCard(int rank, int exp, String? kelas, int streak, int? myId) {
+  Widget _myPositionCard(int rank, int exp, String? kelas, int streak, String? myId) {
     final state = context.watch<AppState>();
     final nama = state.siswa?.namaLengkap ?? 'Siswa';
     return Container(

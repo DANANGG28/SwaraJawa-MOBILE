@@ -19,7 +19,7 @@ class Topik {
     this.sertifikat = const TopikSertifikatStatus(),
   });
 
-  final int id;
+  final String id;
   final String nama;
   final String? deskripsi;
   final int urutan;
@@ -41,7 +41,7 @@ class Topik {
         ? Map<String, dynamic>.from(json['sertifikat'] as Map)
         : null;
     return Topik(
-      id: asInt(json['id']),
+      id: asId(json['id']),
       nama: (json['nama'] ?? '').toString(),
       deskripsi: json['deskripsi']?.toString(),
       urutan: asInt(json['urutan']),

@@ -13,7 +13,7 @@ void main() {
   group('Model Sertifikat & Topik', () {
     test('Topik.fromJson dan TopikDetail.fromJson memetakan status sertifikat Laravel', () {
       final topik = Topik.fromJson({
-        'id': 1,
+        'id': '01a23456-7890-7abc-8def-0123456789a1',
         'nama': 'Basa Saben Dina',
         'deskripsi': 'Unggah-ungguh dasar',
         'urutan': 1,
@@ -42,19 +42,19 @@ void main() {
 
       final detail = TopikDetail.fromJson({
         'data': {
-          'topik': {'id': 2, 'nama': 'Aksara Jawa', 'urutan': 2},
+          'topik': {'id': '01a23456-7890-7abc-8def-0123456789b2', 'nama': 'Aksara Jawa', 'urutan': 2},
           'sertifikat': {'status': 'profile_incomplete', 'eligible': false},
           'units': [],
         },
       });
-      expect(detail.topik.id, 2);
+      expect(detail.topik.id, '01a23456-7890-7abc-8def-0123456789b2');
       expect(detail.sertifikat.profileIncomplete, isTrue);
     });
 
     test('SertifikatSiswa memformat tanggal & nama file PDF dengan benar', () {
       final s = SertifikatSiswa.fromJson({
-        'id': 1,
-        'topik_id': 1,
+        'id': '01a23456-7890-7abc-8def-0123456789c1',
+        'topik_id': '01a23456-7890-7abc-8def-0123456789a1',
         'nomor_sertifikat': 'SINAU/2026/T01/00001',
         'kode_verifikasi': '9d8a2a71-3d12-4a45-8b10-1f2e3d4c5b6a',
         'nama_siswa': 'Siti Rahayu',
@@ -75,9 +75,9 @@ void main() {
     });
 
     test('Siswa.profilBelumLengkap mendeteksi NIS placeholder Google Auth', () {
-      const lengkap = Siswa(id: 1, namaLengkap: 'Budi', nis: '2026001', kelas: '7A');
-      const placeholder = Siswa(id: 2, namaLengkap: 'Budi', nis: 'G999abc', kelas: '7A');
-      const kelasKosong = Siswa(id: 3, namaLengkap: 'Budi', nis: '2026001', kelas: '');
+      const lengkap = Siswa(id: 'sw1', namaLengkap: 'Budi', nis: '2026001', kelas: '7A');
+      const placeholder = Siswa(id: 'sw2', namaLengkap: 'Budi', nis: 'G999abc', kelas: '7A');
+      const kelasKosong = Siswa(id: 'sw3', namaLengkap: 'Budi', nis: '2026001', kelas: '');
 
       expect(lengkap.profilBelumLengkap, isFalse);
       expect(placeholder.profilBelumLengkap, isTrue);
@@ -90,7 +90,7 @@ void main() {
       final appState = AppState();
       final topiks = [
         const Topik(
-          id: 1,
+          id: 'tp1',
           nama: 'Basa Saben Dina',
           urutan: 1,
           totalUnit: 2,
@@ -106,7 +106,7 @@ void main() {
           ),
         ),
         const Topik(
-          id: 2,
+          id: 'tp2',
           nama: 'Aksara Nglegena',
           urutan: 2,
           totalUnit: 1,
@@ -119,7 +119,7 @@ void main() {
           ),
         ),
         const Topik(
-          id: 3,
+          id: 'tp3',
           nama: 'Paribasan',
           urutan: 3,
           totalUnit: 2,
@@ -139,7 +139,7 @@ void main() {
           child: MaterialApp(
             theme: AppTheme.light(),
             home: Scaffold(
-              body: TopikListContent(topiks: topiks, activeId: 1),
+              body: TopikListContent(topiks: topiks, activeId: 'tp1'),
             ),
           ),
         ),
@@ -163,8 +163,8 @@ void main() {
     });
 
     const sampleSertifikat = SertifikatSiswa(
-      id: 1,
-      topikId: 1,
+      id: 'st1',
+      topikId: 'tp1',
       nomorSertifikat: 'SINAU/2026/T01/00001',
       kodeVerifikasi: '9d8a2a71-3d12-4a45-8b10-1f2e3d4c5b6a',
       namaSiswa: 'Siti Rahayu',
@@ -186,7 +186,7 @@ void main() {
           child: MaterialApp(
             theme: AppTheme.light(),
             home: const SertifikatDetailScreen(
-              topikId: 1,
+              topikId: 'tp1',
               initialSertifikat: sampleSertifikat,
             ),
           ),

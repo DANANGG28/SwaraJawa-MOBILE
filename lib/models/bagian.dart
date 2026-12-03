@@ -16,7 +16,7 @@ class Bagian {
     this.terkunci = false,
   });
 
-  final int id;
+  final String id;
   final String nama;
   final String? deskripsi;
   final int urutan;
@@ -32,7 +32,7 @@ class Bagian {
 
   factory Bagian.fromJson(Map<String, dynamic> json) {
     return Bagian(
-      id: asInt(json['id']),
+      id: asId(json['id']),
       nama: (json['nama'] ?? '').toString(),
       deskripsi: json['deskripsi']?.toString(),
       urutan: asInt(json['urutan']),

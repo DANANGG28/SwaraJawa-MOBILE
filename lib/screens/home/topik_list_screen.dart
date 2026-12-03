@@ -25,7 +25,7 @@ class TopikListContent extends StatelessWidget {
   });
 
   final List<Topik> topiks;
-  final int? activeId;
+  final String? activeId;
   final ValueChanged<Topik>? onSelect;
   final VoidCallback? onBack;
   final VoidCallback? onRefresh;
@@ -429,7 +429,7 @@ class TopikPickerScreen extends StatefulWidget {
   const TopikPickerScreen({super.key, required this.topiks, this.activeId});
 
   final List<Topik> topiks;
-  final int? activeId;
+  final String? activeId;
 
   @override
   State<TopikPickerScreen> createState() => _TopikPickerScreenState();

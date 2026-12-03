@@ -37,11 +37,11 @@ class Soal {
     this.jumlahPercobaan = 0,
   });
 
-  final int id;
+  final String id;
   final String tipeSoal;
   final String pertanyaan;
-  final int? levelMateriId;
-  final int? pembahasanId;
+  final String? levelMateriId;
+  final String? pembahasanId;
   final dynamic opsiJawaban;
   final dynamic kunciJawaban;
   final String? mediaAudioUrl;
@@ -149,11 +149,11 @@ class Soal {
 
   factory Soal.fromJson(Map<String, dynamic> json) {
     return Soal(
-      id: asInt(json['id']),
+      id: asId(json['id']),
       tipeSoal: (json['tipe_soal'] ?? 'pilihan_ganda').toString(),
       pertanyaan: (json['pertanyaan'] ?? '').toString(),
-      levelMateriId: json['level_materi_id'] == null ? null : asInt(json['level_materi_id']),
-      pembahasanId: json['pembahasan_id'] == null ? null : asInt(json['pembahasan_id']),
+      levelMateriId: asIdOrNull(json['level_materi_id']),
+      pembahasanId: asIdOrNull(json['pembahasan_id']),
       opsiJawaban: json['opsi_jawaban'],
       kunciJawaban: json['kunci_jawaban'],
       mediaAudioUrl: json['media_audio_url']?.toString(),

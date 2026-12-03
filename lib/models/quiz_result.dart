@@ -30,10 +30,10 @@ class JawabanResult {
   final String? levelBerikutnya;
 
   /// Soal berikutnya yang ditentukan server (alur website, FR-23).
-  final int? nextSoalId;
+  final String? nextSoalId;
 
   /// Bagian (pembahasan) dari soal berikutnya, bila berpindah bagian.
-  final int? nextPembahasanId;
+  final String? nextPembahasanId;
 
   final int totalExp;
   final int currentStreak;
@@ -67,10 +67,8 @@ class JawabanResult {
       rewardExp: asInt(json['reward_exp']),
       levelSelesai: json['level_selesai'] == true,
       levelBerikutnya: json['level_berikutnya']?.toString(),
-      nextSoalId: json['next_soal_id'] == null ? null : asInt(json['next_soal_id']),
-      nextPembahasanId: json['next_pembahasan_id'] == null
-          ? null
-          : asInt(json['next_pembahasan_id']),
+      nextSoalId: asIdOrNull(json['next_soal_id']),
+      nextPembahasanId: asIdOrNull(json['next_pembahasan_id']),
       totalExp: asInt(json['total_exp']),
       currentStreak: asInt(json['current_streak']),
       highestStreak: asInt(json['highest_streak']),

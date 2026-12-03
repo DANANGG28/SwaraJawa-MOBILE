@@ -41,7 +41,7 @@ class _HomeScreenState extends State<HomeScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) => _load());
   }
 
-  String _sessionKey(int? siswaId) => 'session_topik_id_${siswaId ?? 0}';
+  String _sessionKey(String? siswaId) => 'session_topik_id_${siswaId ?? ''}';
 
   Future<void> _load() async {
     setState(() {
@@ -55,7 +55,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
       final prefs = await SharedPreferences.getInstance();
       final key = _sessionKey(state.siswa?.id);
-      final savedId = prefs.getInt(key);
+      final savedId = prefs.getString(key);
 
       Topik? topik;
       if (_topik != null) {
@@ -73,7 +73,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
       TopikDetail? detail;
       if (topik != null) {
-        await prefs.setInt(key, topik.id);
+        await prefs.setString(key, topik.id);
         detail = await state.materi.detailTopik(topik.id);
       }
 
@@ -102,7 +102,7 @@ class _HomeScreenState extends State<HomeScreen> {
     try {
       final state = context.read<AppState>();
       final prefs = await SharedPreferences.getInstance();
-      await prefs.setInt(_sessionKey(state.siswa?.id), topik.id);
+      await prefs.setString(_sessionKey(state.siswa?.id), topik.id);
 
       final detail = await state.materi.detailTopik(topik.id);
       if (!mounted) return;

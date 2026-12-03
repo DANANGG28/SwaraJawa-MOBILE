@@ -20,8 +20,8 @@ class LevelMateri {
     this.pembahasan = const [],
   });
 
-  final int id;
-  final int? topikId;
+  final String id;
+  final String? topikId;
   final String namaMateri;
   final String? deskripsi;
   final int rewardExp;
@@ -49,8 +49,8 @@ class LevelMateri {
   factory LevelMateri.fromJson(Map<String, dynamic> json) {
     final rawPembahasan = json['pembahasan'];
     return LevelMateri(
-      id: asInt(json['id']),
-      topikId: json['topik_id'] == null ? null : asInt(json['topik_id']),
+      id: asId(json['id']),
+      topikId: asIdOrNull(json['topik_id']),
       namaMateri: (json['nama_materi'] ?? '').toString(),
       deskripsi: json['deskripsi']?.toString(),
       rewardExp: asInt(json['reward_exp']),

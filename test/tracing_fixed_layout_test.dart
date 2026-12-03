@@ -15,7 +15,7 @@ void main() {
     addTearDown(tester.view.reset);
 
     const soal = Soal(
-      id: 1,
+      id: 'sl1',
       tipeSoal: Soal.tipeMenulisAksara,
       pertanyaan: 'Tulis aksara ha',
       opsiJawaban: {

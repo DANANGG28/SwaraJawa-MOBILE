@@ -51,7 +51,7 @@ class SertifikatService {
 
   /// Cek kelayakan dan terbitkan/ambil metadata sertifikat untuk satu topik
   /// (`GET /api/topik/{topik}/sertifikat`).
-  Future<SertifikatSiswa> ambilUntukTopik(int topikId) async {
+  Future<SertifikatSiswa> ambilUntukTopik(String topikId) async {
     try {
       final res = await _client.dio.get('/topik/$topikId/sertifikat');
       final body = res.data is Map<String, dynamic>
@@ -69,7 +69,7 @@ class SertifikatService {
   /// Unduh binary PDF (A4 Landscape) langsung dari memori backend Laravel
   /// (`GET /api/topik/{topik}/sertifikat/download`).
   Future<SertifikatPdfFile> unduhPdf(
-    int topikId, {
+    String topikId, {
     String? fallbackFilename,
   }) async {
     try {

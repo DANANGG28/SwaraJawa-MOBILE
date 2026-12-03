@@ -27,7 +27,7 @@ class _ChatScreenState extends State<ChatScreen> {
 
   final List<ChatMessageItem> _messages = [];
   List<ChatSessionInfo> _sessions = [];
-  int? _activeSessionId;
+  String? _activeSessionId;
   bool _busy = false;
   bool _typing = false;
   bool _sessionsLoaded = false;
@@ -142,7 +142,7 @@ class _ChatScreenState extends State<ChatScreen> {
   String _limit(String text) =>
       text.length <= 45 ? text : '${text.substring(0, 42)}...';
 
-  void _upsertSession(int? id, String title) {
+  void _upsertSession(String? id, String title) {
     if (id == null) return;
     final index = _sessions.indexWhere((s) => s.id == id);
     if (index >= 0) {

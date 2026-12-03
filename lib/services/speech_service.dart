@@ -50,7 +50,7 @@ class SpeechService {
   }
 
   Future<KuisSuaraResult> quizSuara(
-    int soalId, {
+    String soalId, {
     required String audioPath,
     String? mockTranscript,
     bool demo = false,
@@ -70,7 +70,7 @@ class SpeechService {
   }
 
   Future<LatihanNgomongResult> latihanNgomong(
-    int soalId, {
+    String soalId, {
     required String audioPath,
     String? mockTranscript,
     bool demo = false,
