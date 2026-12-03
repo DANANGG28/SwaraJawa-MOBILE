@@ -27,7 +27,7 @@ class SertifikatDetailScreen extends StatefulWidget {
     this.initialSertifikat,
   });
 
-  final int topikId;
+  final String topikId;
   final String? topikNama;
   final int? topikUrutan;
   final SertifikatSiswa? initialSertifikat;

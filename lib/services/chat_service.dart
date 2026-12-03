@@ -8,7 +8,7 @@ class ChatService {
 
   Future<ChatAskResult> tanya({
     required String pertanyaan,
-    int? sessionId,
+    String? sessionId,
   }) async {
     final data = await _client.postJson('/chat', data: {
       'pertanyaan': pertanyaan,
@@ -32,7 +32,7 @@ class ChatService {
     return const [];
   }
 
-  Future<List<ChatMessageItem>> detailSesi(int sessionId) async {
+  Future<List<ChatMessageItem>> detailSesi(String sessionId) async {
     final data = await _client.getJson('/chat/sesi/$sessionId');
     final payload =
         data['data'] is Map ? Map<String, dynamic>.from(data['data'] as Map) : data;
@@ -44,7 +44,7 @@ class ChatService {
         .toList();
   }
 
-  Future<void> hapusSesi(int sessionId) async {
+  Future<void> hapusSesi(String sessionId) async {
     await _client.deleteJson('/chat/sesi/$sessionId');
   }
 }

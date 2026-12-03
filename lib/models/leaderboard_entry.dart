@@ -12,7 +12,7 @@ class LeaderboardEntry {
   });
 
   final int peringkat;
-  final int siswaId;
+  final String siswaId;
   final String nama;
   final String? kelas;
   final String? fotoUrl;
@@ -33,7 +33,7 @@ class LeaderboardEntry {
   factory LeaderboardEntry.fromJson(Map<String, dynamic> json) {
     return LeaderboardEntry(
       peringkat: asInt(json['peringkat']),
-      siswaId: asInt(json['siswa_id'] ?? json['id']),
+      siswaId: asId(json['siswa_id'] ?? json['id']),
       nama: (json['nama'] ?? json['nama_lengkap'] ?? '-').toString(),
       kelas: json['kelas']?.toString(),
       fotoUrl: json['foto_url']?.toString(),

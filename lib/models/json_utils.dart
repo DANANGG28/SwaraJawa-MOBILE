@@ -1,3 +1,8 @@
+/// Kunci primer & kunci asing dari API berbentuk UUIDv7 (string), bukan angka.
+String asId(dynamic v) => v == null ? '' : v.toString();
+
+String? asIdOrNull(dynamic v) => v?.toString();
+
 int asInt(dynamic v, [int fallback = 0]) {
   if (v == null) return fallback;
   if (v is int) return v;

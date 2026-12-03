@@ -52,7 +52,7 @@ class Siswa {
     this.strek = const StrekInfo(),
   });
 
-  final int id;
+  final String id;
   final String namaLengkap;
   final String? nis;
   final String? jenisKelamin;
@@ -140,7 +140,7 @@ class Siswa {
 
   factory Siswa.fromJson(Map<String, dynamic> json) {
     return Siswa(
-      id: _asInt(json['id']),
+      id: (json['id'] ?? '').toString(),
       namaLengkap: (json['nama_lengkap'] ?? 'Siswa').toString(),
       nis: json['nis']?.toString(),
       jenisKelamin: json['jenis_kelamin']?.toString(),

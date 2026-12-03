@@ -9,7 +9,7 @@ class KuisService {
   final ApiClient _client;
 
   Future<JawabanResult> jawab({
-    required int soalId,
+    required String soalId,
     required dynamic jawaban,
   }) async {
     if (kDebugMode) debugPrint('[KUIS] jawab soal=$soalId jawaban=$jawaban');
@@ -20,7 +20,7 @@ class KuisService {
     return JawabanResult.fromJson(data);
   }
 
-  Future<Map<String, dynamic>> selesai(int levelMateriId) async {
+  Future<Map<String, dynamic>> selesai(String levelMateriId) async {
     return _client.postJson('/kuis/selesai', data: {
       'level_materi_id': levelMateriId,
     });

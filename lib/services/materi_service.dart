@@ -18,10 +18,10 @@ class MateriDetail {
   final List<Soal> soal;
 
   /// Bagian (pembahasan) yang menjadi scope kuis, bila ada.
-  final int? pembahasanId;
+  final String? pembahasanId;
 
   /// Soal pertama yang belum lulus untuk siswa ini (alur website).
-  final int? firstUnfinishedSoalId;
+  final String? firstUnfinishedSoalId;
 
   factory MateriDetail.fromPayload(Map<String, dynamic> payload) {
     final level = Map<String, dynamic>.from(payload['level_materi'] as Map? ?? {});
@@ -29,12 +29,8 @@ class MateriDetail {
     return MateriDetail(
       level: LevelMateri.fromJson(level),
       status: (payload['status'] ?? 'terkunci').toString(),
-      pembahasanId: payload['pembahasan_id'] == null
-          ? null
-          : asInt(payload['pembahasan_id']),
-      firstUnfinishedSoalId: payload['first_unfinished_soal_id'] == null
-          ? null
-          : asInt(payload['first_unfinished_soal_id']),
+      pembahasanId: asIdOrNull(payload['pembahasan_id']),
+      firstUnfinishedSoalId: asIdOrNull(payload['first_unfinished_soal_id']),
       soal: rawSoal
           .whereType<Map>()
           .map((e) => Soal.fromJson(Map<String, dynamic>.from(e)))
@@ -59,7 +55,7 @@ class MateriService {
   }
 
   /// Detail topik: unit-unit beserta bagian (pembahasan) di dalamnya.
-  Future<TopikDetail> detailTopik(int topikId) async {
+  Future<TopikDetail> detailTopik(String topikId) async {
     final data = await _client.getJson('/topik/$topikId');
     return TopikDetail.fromJson(data);
   }
@@ -73,7 +69,7 @@ class MateriService {
         .toList();
   }
 
-  Future<MateriDetail> detail(int levelMateriId, {int? bagianId}) async {
+  Future<MateriDetail> detail(String levelMateriId, {String? bagianId}) async {
     final data = await _client.getJson(
       '/materi/$levelMateriId',
       query: {
@@ -85,7 +81,7 @@ class MateriService {
     return MateriDetail.fromPayload(payload);
   }
 
-  Future<void> mulai(int levelMateriId, {int? bagianId}) async {
+  Future<void> mulai(String levelMateriId, {String? bagianId}) async {
     await _client.postJson(
       '/materi/$levelMateriId/mulai',
       query: {if (bagianId != null) 'pembahasan_id': bagianId},
@@ -94,7 +90,7 @@ class MateriService {
 
   /// Mulai sesi kuis sekaligus mengambil soal + posisi soal pertama yang
   /// belum selesai (menyamai alur website), dalam satu permintaan.
-  Future<MateriDetail> mulaiSesi(int levelMateriId, {int? bagianId}) async {
+  Future<MateriDetail> mulaiSesi(String levelMateriId, {String? bagianId}) async {
     final data = await _client.postJson(
       '/materi/$levelMateriId/mulai',
       query: {

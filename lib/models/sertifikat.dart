@@ -69,8 +69,8 @@ class SertifikatSiswa {
     this.downloadUrl,
   });
 
-  final int id;
-  final int topikId;
+  final String id;
+  final String topikId;
   final String nomorSertifikat;
   final String kodeVerifikasi;
   final String namaSiswa;
@@ -122,8 +122,8 @@ class SertifikatSiswa {
 
   factory SertifikatSiswa.fromJson(Map<String, dynamic> json) {
     return SertifikatSiswa(
-      id: asInt(json['id']),
-      topikId: asInt(json['topik_id']),
+      id: asId(json['id']),
+      topikId: asId(json['topik_id']),
       nomorSertifikat: (json['nomor_sertifikat'] ?? '').toString(),
       kodeVerifikasi: (json['kode_verifikasi'] ?? '').toString(),
       namaSiswa: (json['nama_siswa'] ?? 'Siswa').toString(),

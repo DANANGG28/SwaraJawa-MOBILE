@@ -38,7 +38,7 @@ class ProgresLevel {
     this.tanggalSelesai,
   });
 
-  final int levelMateriId;
+  final String levelMateriId;
   final String namaMateri;
   final int urutan;
   final String status;
@@ -46,7 +46,7 @@ class ProgresLevel {
 
   factory ProgresLevel.fromJson(Map<String, dynamic> json) {
     return ProgresLevel(
-      levelMateriId: asInt(json['level_materi_id'] ?? json['id']),
+      levelMateriId: asId(json['level_materi_id'] ?? json['id']),
       namaMateri: (json['nama_materi'] ?? '').toString(),
       urutan: asInt(json['urutan']),
       status: (json['status'] ?? 'terkunci').toString(),

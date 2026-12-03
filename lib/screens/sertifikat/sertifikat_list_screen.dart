@@ -78,7 +78,7 @@ class _SertifikatListScreenState extends State<SertifikatListScreen> {
   }
 
   Future<void> _openDetail({
-    required int topikId,
+    required String topikId,
     String? nama,
     int? urutan,
     SertifikatSiswa? initial,

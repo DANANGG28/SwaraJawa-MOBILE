@@ -7,13 +7,13 @@ class ChatSessionInfo {
     this.updatedAt,
   });
 
-  final int id;
+  final String id;
   final String judul;
   final String? updatedAt;
 
   factory ChatSessionInfo.fromJson(Map<String, dynamic> json) {
     return ChatSessionInfo(
-      id: asInt(json['id']),
+      id: asId(json['id']),
       judul: (json['judul'] ?? 'Obrolan baru').toString(),
       updatedAt: json['updated_at']?.toString(),
     );
@@ -60,7 +60,7 @@ class ChatAskResult {
 
   final String jawaban;
   final List<String> sumber;
-  final int? sessionId;
+  final String? sessionId;
   final String? sessionTitle;
 
   factory ChatAskResult.fromJson(Map<String, dynamic> json) {
@@ -75,7 +75,7 @@ class ChatAskResult {
     return ChatAskResult(
       jawaban: (map['jawaban'] ?? map['pesan'] ?? '').toString(),
       sumber: sumber,
-      sessionId: map['session_id'] == null ? null : asInt(map['session_id']),
+      sessionId: asIdOrNull(map['session_id']),
       sessionTitle: map['session_title']?.toString(),
     );
   }

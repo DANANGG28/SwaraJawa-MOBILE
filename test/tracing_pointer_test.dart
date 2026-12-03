@@ -7,7 +7,7 @@ import 'package:sjmobile/screens/quiz/widgets/tracing_view.dart';
 void main() {
   testWidgets('TracingView captures pointer drawing immediately without slop delay', (tester) async {
     const soal = Soal(
-      id: 1,
+      id: 'sl1',
       tipeSoal: Soal.tipeMenulisAksara,
       pertanyaan: 'Tulis aksara ha',
       opsiJawaban: {

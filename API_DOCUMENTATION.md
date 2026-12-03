@@ -51,6 +51,13 @@ Authorization: Bearer <PERSONAL_ACCESS_TOKEN>
 }
 ```
 
+### 1.4 Format Identifier
+Semua `id` dan kolom `*_id` (kunci primer maupun kunci asing) berbentuk **UUIDv7**, bukan angka. Klien wajib memperlakukannya sebagai string, mis. `"01a23456-7890-7abc-8def-0123456789a1"`.
+
+Karena itu model Flutter menyimpan id sebagai `String` (`asId`/`asIdOrNull` di `lib/models/json_utils.dart`). Jangan mem-parse `id` dengan `int.parse`/`asInt`: nilainya menjadi `0` dan request seperti `GET /topik/0` dijawab `404`.
+
+Setiap baris juga punya `kode` berprefiks untuk dibaca manusia (`gr001`, `sl045`); pakai `kode` bila butuh label pendek. `kode` stabil dan tidak pernah menjadi kunci relasi.
+
 ---
 
 ## 2. Autentikasi & Akun Pengguna
