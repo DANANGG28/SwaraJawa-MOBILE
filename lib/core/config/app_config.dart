@@ -36,6 +36,14 @@ class AppConfig {
         '915311225235-ul669j38pu7nf2gkgip3s82la3hdlk70.apps.googleusercontent.com',
   );
 
+  /// Tampilkan kode/deskripsi mentah kegagalan login Google pada pesan galat.
+  ///
+  /// Aktifkan hanya untuk build diagnostik:
+  ///   flutter build apk --dart-define=SJ_AUTH_DIAGNOSTICS=true
+  static const bool showAuthDiagnostics = bool.fromEnvironment(
+    'SJ_AUTH_DIAGNOSTICS',
+  );
+
   /// Apakah login Google sudah dikonfigurasi (client ID tersedia).
   static bool get isGoogleSignInConfigured {
     if (!kIsWeb && defaultTargetPlatform == TargetPlatform.iOS) {

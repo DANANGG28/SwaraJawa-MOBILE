@@ -73,8 +73,13 @@ class GoogleAuthService {
         '[google_sign_in] code=${e.code} description=${e.description}',
       );
       throw GoogleAuthException(_messageFor(e));
-    } catch (_) {
-      throw GoogleAuthException('Gagal masuk dengan Google. Silakan coba lagi.');
+    } catch (e) {
+      debugPrint('[google_sign_in] non-plugin failure: $e');
+      throw GoogleAuthException(
+        AppConfig.showAuthDiagnostics
+            ? 'Gagal masuk dengan Google. Silakan coba lagi.\n\n$e'
+            : 'Gagal masuk dengan Google. Silakan coba lagi.',
+      );
     }
 
     final idToken = account.authentication.idToken;
@@ -97,29 +102,33 @@ class GoogleAuthService {
   }
 
   String _messageFor(GoogleSignInException e) {
+    final detail = e.description?.toLowerCase() ?? '';
+
+    // Credential Manager melaporkan konfigurasi OAuth yang salah (mis. SHA-1
+    // build ini tidak terdaftar) sebagai kegagalan tanpa credential, dan
+    // plugin meneruskannya sebagai unknownError.
+    final String message;
     switch (e.code) {
       case GoogleSignInExceptionCode.uiUnavailable:
-        return 'Antarmuka Google tidak tersedia saat ini. Coba beberapa saat lagi.';
+        message = 'Antarmuka Google tidak tersedia saat ini. Coba beberapa saat lagi.';
       case GoogleSignInExceptionCode.clientConfigurationError:
-        return 'Konfigurasi OAuth Google tidak valid. Hubungi administrator.';
+        message = 'Konfigurasi OAuth Google tidak valid. Hubungi administrator.';
       case GoogleSignInExceptionCode.providerConfigurationError:
-        return 'Layanan Google sedang bermasalah. Coba beberapa saat lagi.';
+        message = 'Layanan Google sedang bermasalah. Coba beberapa saat lagi.';
       case GoogleSignInExceptionCode.interrupted:
-        return 'Proses login Google terputus. Silakan coba lagi.';
+        message = 'Proses login Google terputus. Silakan coba lagi.';
       case GoogleSignInExceptionCode.userMismatch:
       case GoogleSignInExceptionCode.canceled:
-        return 'Gagal masuk dengan Google. Silakan coba lagi.';
+        message = 'Gagal masuk dengan Google. Silakan coba lagi.';
       case GoogleSignInExceptionCode.unknownError:
-        // Credential Manager melaporkan konfigurasi OAuth yang salah (mis. SHA-1
-        // build ini tidak terdaftar) sebagai kegagalan tanpa credential, dan
-        // plugin meneruskannya sebagai unknownError.
-        final detail = e.description?.toLowerCase() ?? '';
-        if (detail.contains('no credential')) {
-          return 'Akun Google tidak bisa dipakai di build ini. '
-              'Sertifikat aplikasi belum terdaftar pada OAuth client Android. '
-              'Hubungi administrator.';
-        }
-        return 'Gagal masuk dengan Google. Silakan coba lagi.';
+        message = detail.contains('no credential')
+            ? 'Sertifikat aplikasi belum terdaftar pada OAuth client Android. '
+                'Hubungi administrator.'
+            : 'Gagal masuk dengan Google. Silakan coba lagi.';
     }
+
+    return AppConfig.showAuthDiagnostics
+        ? '$message\n\n[kode: ${e.code.name}] ${e.description ?? '-'}'
+        : message;
   }
 }
